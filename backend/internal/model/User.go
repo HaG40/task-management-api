@@ -4,15 +4,6 @@ import (
 	"gorm.io/gorm"
 )
 
-type Role int
-
-const (
-	RoleOwner Role = iota
-	RoleAdmin
-	RoleUser
-	Viewer
-)
-
 type User struct {
 	gorm.Model
 
@@ -23,5 +14,5 @@ type User struct {
 	LastName     string `json:"lastname" gorm:"not null"`
 	ProfileImage []byte `json:"profile_image" gorm:"type:bytea"`
 	Role         Role   `json:"role" gorm:"not null"`
-	IsActive     bool   `json:"is_active"`
+	IsActive     bool   `json:"is_active" gorm:"default:true"`
 }

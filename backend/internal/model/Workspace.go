@@ -6,8 +6,8 @@ import (
 
 type Workspace struct {
 	gorm.Model
-	Name        string `json:"name" gorm:"not_null"`
-	Description string `json:"description"`
-	OwnerID     uint   `json:"owner_id" gorm:"not null"`
-	Owner       User   `json:"owner" gorm:"foreignKey:OwnerID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:RESTRICT;"`
+	Name        string    `json:"name" gorm:"not null"`
+	Description string    `json:"description"`
+	Projects    []Project `json:"projects"`
+	Tasks       []Task    `json:"tasks"`
 }

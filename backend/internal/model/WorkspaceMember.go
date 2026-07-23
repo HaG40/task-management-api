@@ -1,15 +1,14 @@
 package model
 
 import (
-	"time"
-
 	"gorm.io/gorm"
 )
 
 type WorkspaceMember struct {
 	gorm.Model
-	WorkspaceID uint
-	UserID      uint
-	Role        Role
-	JoinedAt    time.Time `gorm:"default:CURRENT_TIMESTAMP"`
+	WorkspaceID uint      `json:"workspace_id" gorm:"not null"`
+	Workspace   Workspace `json:"workspace" gorm:"foreignKey:WorkspaceID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:RESTRICT"`
+	UserID      uint      `json:"user_id" gorm:"not null"`
+	User        User      `json:"user" gorm:"foreignKey:UserID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:RESTRICT"`
+	Role        Role      `json:"role" gorm:"not null"`
 }
