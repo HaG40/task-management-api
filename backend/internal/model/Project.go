@@ -16,5 +16,5 @@ type Project struct {
 	Status      ProjectStatus `json:"status" gorm:"not null;default:0"`
 	StartDate   time.Time     `json:"start_date"`
 	EndDate     time.Time     `json:"end_date"`
-	Task        []Task        `json:"task"`
+	Tasks       []Task        `json:"tasks"`
 }

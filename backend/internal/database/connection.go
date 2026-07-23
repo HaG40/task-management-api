@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"task-manager-api/internal/model"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -23,5 +24,14 @@ func ConnectDatabase() {
 	}
 
 	fmt.Println("Database Connected")
+
+	db.AutoMigrate(
+		&model.User{},
+		&model.Workspace{},
+		&model.Project{},
+		&model.Task{},
+		&model.WorkspaceMember{},
+	)
+
 	DB = db
 }

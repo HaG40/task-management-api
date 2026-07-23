@@ -14,7 +14,7 @@ type Task struct {
 	Assignee    User       `json:"assignee" gorm:"foreignKey:AssigneeID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:RESTRICT"`
 	Title       string     `json:"title" gorm:"not null"`
 	Description string     `json:"description"`
-	Status      TaskStatus `json:"status" gorm:"default:0"`
+	Status      TaskStatus `json:"status" gorm:"default:1"`
 	Priority    Priority   `json:"priority"`
 	DueDate     time.Time  `json:"due_date"`
 }
