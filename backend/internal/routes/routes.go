@@ -25,6 +25,7 @@ func SetupRoutes() {
 	})
 
 	r.GET("/users", handler.GetUsers)
+	r.POST("/user", handler.CreateUser)
 
 	port := os.Getenv("PORT")
 	r.Run(":" + port)
