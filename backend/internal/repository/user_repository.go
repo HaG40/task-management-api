@@ -18,15 +18,42 @@ func CreateUser(newUser model.User) (model.User, error) {
 	return newUser, nil
 }
 
-func GetUsers(c *gin.Context) {
+func GetUsers() ([]model.User, error) {
+	var users []model.User
+	err := database.DB.Find(&users).Error
+	if err != nil {
+		return users, err
+	}
+	return users, nil
 }
 
-func GetUser(c *gin.Context) {
-
+func GetUser(paramID int) (model.User, error) {
+	var user model.User
+	err := database.DB.First(&user, paramID).Error
+	if err != nil {
+		return user, err
+	}
+	return user, nil
 }
 
-func UpdateUser(c *gin.Context) {
+func UpdateUser(editUser model.User, paramID int) (model.User, error) {
+	var existingUser model.User
 
+	if err := database.DB.Where("id = ?", paramID).First(&existingUser).Error; err != nil {
+		return model.User{}, err
+	}
+
+	err := database.DB.Model(&existingUser).Where("id = ?", paramID).Select("Username", "Firstname", "Lastname", "Email", "ProfileImageURL").Updates(&editUser).Error
+	if err != nil {
+		return existingUser, err
+	}
+
+	var updatedUser model.User
+	if err := database.DB.Where("id = ?", paramID).First(&updatedUser).Error; err != nil {
+		return model.User{}, err
+	}
+
+	return updatedUser, nil
 }
 
 func DeleteUser(c *gin.Context) {

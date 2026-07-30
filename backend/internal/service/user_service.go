@@ -30,16 +30,31 @@ func CreateUser(newUser model.User) (model.User, error) {
 	return user, nil
 }
 
-func GetUsers(c *gin.Context) {
-
+func GetUsers() ([]model.User, error) {
+	var users []model.User
+	users, err := repository.GetUsers()
+	if err != nil {
+		return users, err
+	}
+	return users, nil
 }
 
-func GetUser(c *gin.Context) {
-
+func GetUser(paramID int) (model.User, error) {
+	var user model.User
+	user, err := repository.GetUser(paramID)
+	if err != nil {
+		return user, err
+	}
+	return user, nil
 }
 
-func UpdateUser(c *gin.Context) {
+func UpdateUser(editUser model.User, paramID int) (model.User, error) {
 
+	editUser, err := repository.UpdateUser(editUser, paramID)
+	if err != nil {
+		return editUser, err
+	}
+	return editUser, nil
 }
 
 func DeleteUser(c *gin.Context) {
