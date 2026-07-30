@@ -1,7 +1,6 @@
 package repository
 
 import (
-	"fmt"
 	"task-manager-api/internal/database"
 	"task-manager-api/internal/model"
 
@@ -9,7 +8,6 @@ import (
 )
 
 func CreateUser(newUser model.User) (model.User, error) {
-	fmt.Println("Text From Repo")
 
 	if err := database.DB.Create(&newUser).Error; err != nil {
 		return model.User{}, err
@@ -56,8 +54,19 @@ func UpdateUser(editUser model.User, paramID int) (model.User, error) {
 	return updatedUser, nil
 }
 
-func DeleteUser(c *gin.Context) {
+func DeleteUser(paramID int) (model.User, error) {
+	var existingUser model.User
+	err := database.DB.Where("id = ?", paramID).First(&existingUser).Error
+	if err != nil {
+		return model.User{}, err
+	}
 
+	err = database.DB.Delete(&existingUser).Error
+	if err != nil {
+		return model.User{}, err
+	}
+
+	return existingUser, nil
 }
 
 func Register(c *gin.Context) {

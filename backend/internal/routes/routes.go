@@ -27,6 +27,8 @@ func SetupRoutes() {
 	r.GET("/users", handler.GetUsers)
 	r.GET("/user/:id", handler.GetUser)
 	r.POST("/user", handler.CreateUser)
+	r.PUT("/user/:id", handler.UpdateUser)
+	r.DELETE("/user/:id", handler.DeleteUser)
 
 	port := os.Getenv("PORT")
 	r.Run(":" + port)

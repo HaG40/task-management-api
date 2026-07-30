@@ -25,7 +25,7 @@ func CreateUser(c *gin.Context) {
 	user, err := service.CreateUser(newUser)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{
-			"error":   "Invalid Input",
+			"error":   "Failed to create user",
 			"details": err.Error()})
 		return
 	}
@@ -37,7 +37,7 @@ func GetUsers(c *gin.Context) {
 	var users []model.User
 	users, err := service.GetUsers()
 	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{
+		c.JSON(http.StatusNotFound, gin.H{
 			"error":  "Failed to query all users",
 			"detail": err,
 		})
@@ -61,7 +61,7 @@ func GetUser(c *gin.Context) {
 
 	user, err = service.GetUser(paramID)
 	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{
+		c.JSON(http.StatusNotFound, gin.H{
 			"error":  "Failed to query specific user by ID",
 			"detail": err,
 		})
@@ -75,7 +75,7 @@ func UpdateUser(c *gin.Context) {
 
 	if err := c.BindJSON(&editUser); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{
-			"error":  "Invalid Json Form",
+			"error":  "Invalid JSON Form",
 			"detail": err,
 		})
 		return
@@ -110,6 +110,25 @@ func UpdateUser(c *gin.Context) {
 }
 
 func DeleteUser(c *gin.Context) {
+	paramID, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error":  "Invalid user ID",
+			"detail": err,
+		})
+		return
+	}
+
+	deletedUser, err := service.DeleteUser(paramID)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error":  "Failed to delete user",
+			"detail": err,
+		})
+		return
+	}
+
+	c.JSON(http.StatusNoContent, deletedUser)
 
 }
 

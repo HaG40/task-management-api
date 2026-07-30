@@ -49,16 +49,26 @@ func GetUser(paramID int) (model.User, error) {
 }
 
 func UpdateUser(editUser model.User, paramID int) (model.User, error) {
+	editUser.Username = strings.TrimSpace(editUser.Username)
+	editUser.Email = strings.TrimSpace(editUser.Email)
+	editUser.FirstName = strings.TrimSpace(editUser.FirstName)
+	editUser.LastName = strings.TrimSpace(editUser.LastName)
+	editUser.ProfileImageURL = strings.TrimSpace(editUser.ProfileImageURL)
 
-	editUser, err := repository.UpdateUser(editUser, paramID)
+	var user model.User
+	user, err := repository.UpdateUser(editUser, paramID)
 	if err != nil {
-		return editUser, err
+		return user, err
 	}
-	return editUser, nil
+	return user, nil
 }
 
-func DeleteUser(c *gin.Context) {
-
+func DeleteUser(paramID int) (model.User, error) {
+	deletedUser, err := repository.DeleteUser(paramID)
+	if err != nil {
+		return deletedUser, err
+	}
+	return deletedUser, nil
 }
 
 func Register(c *gin.Context) {
